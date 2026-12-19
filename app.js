@@ -1,20 +1,17 @@
-// מושן גרפיקס: טבעות אור תלת ממדיות סביב התמונה, ואור אחד שעובר מכפתור לכפתור
-(function(){const R=document.documentElement,$=s=>document.querySelector(s),B=$('#calm'),L=[...document.querySelectorAll('.lk a')],C=$('#gy'),g=C.getContext('2d'),D=Math.min(2,devicePixelRatio||1),P=Math.PI*2,cl=x=>Math.min(1,Math.max(0,x));
-C.width=C.height=420*D;g.lineCap='butt';
-// כל טבעת: הטיה, כיוון סיבוב, רדיוס, אורך הזנב, צבע
-const G=[[1.02,.2,104,1,.78,'245,194,107',5],[.98,2.2,112,-1,.66,'255,232,186',3.4],[1.08,4.1,120,1,.6,'126,186,158',4],[.94,1.2,126,-1,.5,'245,194,107',2.6]];
-const gyro=t=>{g.setTransform(D,0,0,D,210*D,210*D);g.clearRect(-210,-210,420,420);g.globalCompositeOperation='lighter';const i=1-Math.pow(1-cl(t/1.7),4),N=72;
-G.forEach(([tl,ph,r,dr,tail,c,w],k)=>{const rad=r*(1+(1-i)*(1.3+k*.5)),az=ph+dr*t*.32+(1-i)*dr*5,til=tl*(.86+.14*Math.sin(t*.6+ph)),h=dr*(t*(1.15-k*.13)+(1-i)*-7)+ph,ca=Math.cos(az),sa=Math.sin(az),ct=Math.cos(til);let p=null;
-for(let n=0;n<=N;n++){const a=h-dr*(n/N)*P,x0=Math.cos(a)*rad,y0=Math.sin(a)*rad*ct,z=Math.sin(a)*Math.sin(til),s=1+z*.14,x=(x0*ca-y0*sa)*s,y=(x0*sa+y0*ca)*s;
-if(p){const u=n/N,al=(.1+.9*Math.pow(cl(1-u/tail),1.5)*cl(u*14))*(.68+.32*z)*cl(t*2);g.strokeStyle=`rgba(${c},${al.toFixed(3)})`;g.lineWidth=w*(1+z*.45)*(u<.07?.35+u*9.3:1-.5*u);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(x,y);g.stroke()}
-p=[x,y]}})};
+// מושן גרפיקס: קו שנפתח לטבעת וגלי אור סביב התמונה, ואור אחד שעובר מכפתור לכפתור
+(function(){const R=document.documentElement,$=s=>document.querySelector(s),B=$('#calm'),L=[...document.querySelectorAll('.lk a')],P=Math.PI*2,cl=x=>Math.min(1,Math.max(0,x)),
+cm=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)},k1=$('#k1'),k2=$('#k2'),k3=$('#k3');
+const path=(n,f,z)=>{let d='';for(let i=0;i<=n;i++){const p=f(i/n);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return d+(z?'Z':'')};
+// טבעת סביב התמונה
+const ring=t=>{const k=1-cm((t-.1)/1.7),w=2.4+Math.sin(t*1.1)*1.2,q=(ph,r)=>u=>{const a=u*P-P/4;return[Math.cos(a)*(r+Math.sin(a*3+t*1.2+ph)*w)+k*(Math.sin(a*5+t*1.5+ph)*70+Math.cos(a*3-ph)*38),Math.sin(a)*(r+Math.cos(a*2-t+ph)*w)+k*(Math.cos(a*4-t*1.2+ph)*66+Math.sin(a*7+ph)*30)]};
+const d=path(180,q(0,93),1);k1.setAttribute('d',d);k2.setAttribute('d',path(180,q(2.1,104),1));k3.setAttribute('d',d);const L=600;k1.style.strokeDasharray=k>0?`${cl(t/.9)*3000} 3000`:'';k2.style.opacity=cl(t-.6);k3.style.strokeDasharray=`34 ${L-34}`;k3.style.strokeDashoffset=-(t*95)%L;k3.style.opacity=cl((t-2.6)*1.5)};
 let calm=matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,t=0,n=0,tm=0,run=0;
 // האור עובר ברצף מהכפתור הראשון לאחרון, ואז שוב
 const next=()=>{clearTimeout(tm);if(calm)return;const e=L[n];e.classList.remove('lit');void e.offsetWidth;e.classList.add('lit');setTimeout(()=>e.classList.remove('lit'),1750);n=(n+1)%L.length;tm=setTimeout(next,n?1150:2600)};
 const roll=()=>{const h=innerHeight/2;L.forEach(e=>{const b=e.offsetTop+e.offsetHeight/2-scrollY,d=(b-h)/h,k=calm?0:cl((Math.abs(d)-.84)/.4);e.style.setProperty('--rx',(-Math.sign(d)*k*58).toFixed(1)+'deg');e.style.setProperty('--sc',k?(1-k*.14).toFixed(3):'');if(!k)e.style.removeProperty('--sc')})};
-const set=()=>{R.classList.toggle('still',calm);B.setAttribute('aria-pressed',calm);B.textContent=calm?'הפעלת התנועה':'עצירת התנועה';roll();if(calm){clearTimeout(tm);gyro(9)}else if(run)next()};
+const set=()=>{R.classList.toggle('still',calm);B.setAttribute('aria-pressed',calm);B.textContent=calm?'הפעלת התנועה':'עצירת התנועה';roll();if(calm){clearTimeout(tm);ring(6);k3.style.opacity=0}else if(run)next()};
 B.addEventListener('click',()=>{calm=!calm;set()});addEventListener('scroll',roll,{passive:true});addEventListener('resize',roll);set();setTimeout(()=>{run=1;next()},2900);
-requestAnimationFrame(function f(w){requestAnimationFrame(f);const d=Math.min(.05,(w-last)/1000||.016);last=w;if(!calm&&(scrollY<420||t<2))gyro(t+=d)});
+requestAnimationFrame(function f(w){requestAnimationFrame(f);const d=Math.min(.05,(w-last)/1000||.016);last=w;if(!calm&&(scrollY<420||t<2))ring(t+=d)});
 L.forEach(b=>b.addEventListener('pointerdown',e=>{const h=b.querySelector('.sh'),r=h.getBoundingClientRect(),z=Math.max(r.width,r.height)/2,c=document.createElement('span');c.className='rp';c.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;h.appendChild(c);setTimeout(()=>c.remove(),650)}))})();
 // ספירת כניסות ולחיצות (נשמר בגיליון גוגל של לין; בלי עוגיות ובלי פרטים אישיים)
 (function(){const U='https://script.google.com/macros/s/AKfycbwvi76e7CJkHfmz652sUwxn2j7gpYCuQFskcqs0bddZMwJHLZ8ELQjGUy5cboDdNVcdYA/exec';if(U.indexOf('https://')!==0||!navigator.sendBeacon)return;
