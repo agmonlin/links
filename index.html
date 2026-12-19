@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>לין אגמון · טיפול רגשי</title>
@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://links.linagmontherapy.com/assets/lin.jpg">
 <meta property="og:url" content="https://links.linagmontherapy.com/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0B0A08">
+<meta name="theme-color" content="#0a1216">
 <link rel="icon" href="assets/lin.jpg">
 <link rel="stylesheet" href="fonts/heebo.css">
 <style>
@@ -20,15 +20,6 @@
 :root{--g1:#B8913F;--g2:#F1D98B;--g3:#E7C97E;--ink:#F3EBDA;--ease:cubic-bezier(.2,.8,.2,1)}
 html{background:#0B0A08;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}body{min-height:100%}
 body{font-family:Heebo,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-
-/* רקע: התמונה מטושטשת + זוהר זהב + גרעיניות */
-.bg{position:fixed;inset:-40px;background:url(assets/lin.jpg) center 30%/cover;filter:blur(22px) saturate(.75) brightness(.95);transform:scale(1.2);z-index:-3}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.15) 0%,rgba(11,10,8,.55) 40%,rgba(11,10,8,.88) 75%,#0B0A08 100%)}
-.glow{position:fixed;left:50%;top:-180px;width:620px;height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(231,201,126,.28),transparent);z-index:-2;animation:breathe 7s ease-in-out infinite}
-@keyframes breathe{50%{opacity:.55;transform:translateX(-50%) scale(1.08)}}
-.grain{position:fixed;inset:0;z-index:-1;opacity:.09;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.spark{position:fixed;width:3px;height:3px;border-radius:50%;background:var(--g2);box-shadow:0 0 8px var(--g2);opacity:0;z-index:-1;animation:float 9s linear infinite}
-@keyframes float{0%{opacity:0;transform:translateY(0)}15%{opacity:.8}85%{opacity:.5}100%{opacity:0;transform:translateY(-260px)}}
 
 main{max-width:440px;margin:0 auto;padding:56px 22px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:100vh}
 
@@ -76,12 +67,7 @@ main{max-width:440px;margin:0 auto;padding:56px 22px 40px;display:flex;flex-dire
 .sh{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
 .sh::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(130%);animation:shine 3.4s ease-in-out 1.5s infinite}
 @keyframes shine{0%{transform:translateX(130%)}45%,100%{transform:translateX(-130%)}}
-.tag{position:absolute;top:-11px;left:18px;box-shadow:0 4px 12px -4px rgba(0,0,0,.6);border:1px solid rgba(241,217,139,.5);font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#1A1408;color:var(--g2);letter-spacing:.2px}
-.tag i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF5A4E;margin-left:5px;vertical-align:1px;animation:blink 1.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
 
-.soon{position:relative;display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 12px;border-radius:18px;margin-top:8px;color:var(--ink);background:rgba(231,201,126,.07);border:1px dashed rgba(231,201,126,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:default;animation:up .8s var(--ease) .5s both}
-.soon .tx small{color:var(--g3)}
 .tx small bdi,.tx small{unicode-bidi:plaintext}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 footer{margin-top:auto;padding-top:34px;font-size:12px;color:#8F8167}
@@ -106,22 +92,54 @@ footer span{color:var(--g3)}
 .b-ml{background:linear-gradient(145deg,#F6E3A4,#B8913F)!important;color:#1A1408!important}
 .ic.b-wa,.ic.b-ig,.ic.b-tt,.ic.b-fb,.ic.b-ml{border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px rgba(0,0,0,.6)}
 .ic svg.f{width:22px;height:22px}
-.lk a:not(.hot)::before,.soon::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(180px circle at var(--x,50%) var(--y,50%),rgba(241,217,139,.18),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.lk a:hover::before,.soon:hover::before{opacity:1}
+.lk a:not(.hot)::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(180px circle at var(--x,50%) var(--y,50%),rgba(241,217,139,.18),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.lk a:hover::before{opacity:1}
 .rp{position:absolute;border-radius:50%;background:rgba(241,217,139,.45);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
 @keyframes rp{to{transform:scale(4);opacity:0}}
 .beat{animation:beat 1.6s ease-in-out infinite;fill:currentColor!important;transform-origin:center}
 @keyframes beat{0%,40%,100%{transform:scale(1)}10%,30%{transform:scale(1.18)}20%{transform:scale(1.05)}}
-.soon{flex-direction:column;align-items:stretch;gap:12px;padding:16px 12px 14px}
-.soon-top{display:flex;align-items:center;gap:14px}
-.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.cd span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(231,201,126,.25);font-size:11px;color:#BFAE88}
-.cd b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff6d8,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
-.cd.done{display:none}
+
+/* ---- 19.12: סרט אחד רצוף, כמו בדף הטיפול ---- */
+html{background:#0a1216}
+#film{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-2;overflow:hidden;background:#0a1216;pointer-events:none;animation:drift 5s .2s var(--ease) both}
+#film>*,#film video,#film canvas{position:absolute;inset:0;width:100%;height:100%}
+#film video,#film canvas{object-fit:cover}
+#film .sea{background:url(media/sea.jpg) center/cover}#film .dawn{background:url(media/dawn.jpg) center/cover;opacity:0}
+#film .scrim{background:radial-gradient(90% 55% at 50% 8%,#f0a84a3d,transparent),linear-gradient(180deg,#140e0626 0,#12100c80 32%,#0a1216a6 70%,#0a1216bf)}
+@keyframes drift{from{transform:scale(1.14)}}
+#cine{position:fixed;inset:0;z-index:60;pointer-events:none;animation:gone 0s 2s forwards}
+#cine i{position:absolute;left:0;right:0;height:50.5%;background:#070c0a;animation:cT 1.25s .5s cubic-bezier(.7,0,.15,1) both}
+#cine i:first-child{top:0}#cine i:nth-child(2){bottom:0;animation-name:cB}
+#cine b{position:absolute;top:50%;left:0;right:0;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,#ffe9b0 30% 70%,transparent);box-shadow:0 0 34px 5px #e9c568;animation:cL 1.25s ease-in-out both}
+@keyframes cT{to{transform:translateY(-101%)}}@keyframes cB{to{transform:translateY(101%)}}@keyframes cL{0%{transform:scaleX(0);opacity:0}45%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1.2);opacity:0}}@keyframes gone{to{visibility:hidden}}
+main{padding-top:max(52px,env(safe-area-inset-top));min-height:100svh}
+.ring{width:152px;height:152px;animation:rise 1.5s .75s cubic-bezier(.16,1,.3,1) both}
+.ring::before{animation-duration:14s}.ring::after{inset:-46px;background:radial-gradient(closest-side,rgba(255,205,110,.5),transparent)}
+.ring img{border-color:#0a1216}
+@keyframes rise{from{opacity:0;transform:scale(1.25);filter:blur(14px)}}
+.nm{font-size:44px;letter-spacing:-.8px;line-height:1.1;margin-top:22px;animation:rise 1.4s .95s cubic-bezier(.16,1,.3,1) both}
+.nmt{filter:drop-shadow(0 2px 14px #07100d)}
+.rl{font-size:15px;color:#F0DDAE;text-shadow:0 1px 12px #07100d;animation:up 1s var(--ease) 1.2s both}
+.bio{font-size:16px;max-width:330px;color:#F6EFDF;text-shadow:0 1px 12px #07100d;animation:up 1s var(--ease) 1.3s both}
+.soc a:nth-child(n){animation-delay:1.4s}
+.lk a,.lk a.hot{min-height:72px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.lk a:not(.hot){background:linear-gradient(120deg,#16221fd9,#0e1715c7);border-color:rgba(241,217,139,.34);box-shadow:inset 0 1px 0 rgba(255,240,200,.14),0 18px 36px -22px #000}
+.lk a:nth-child(n){animation-delay:calc(1.45s + var(--n,0)*.1s)}
+.lk a:nth-child(2){--n:1}.lk a:nth-child(3){--n:2}.lk a:nth-child(4){--n:3}.lk a:nth-child(5){--n:4}.lk a:nth-child(6){--n:5}
+.lk a.hot{min-height:80px;animation:up 1s var(--ease) calc(1.45s + var(--n,0)*.1s) both,gold 7s ease-in-out infinite}
+.tx b{font-size:17px}.lk a.hot .tx b{font-size:19px;font-weight:800}.tx small{font-size:13.5px;color:#DCCCA4}.lk a.hot .tx small{color:#3A2C0E}
+.lk a:focus-visible,.soc a:focus-visible,#calm:focus-visible{outline:3px solid #fff6d8;outline-offset:3px}
+#calm{margin-top:30px;min-height:44px;padding:0 16px;border:0;background:none;color:#E9DDBF;font:400 13.5px Heebo,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-shadow:0 1px 10px #07100d}
+footer{padding-top:6px;font-size:13px;color:#E0D3B4;text-shadow:0 1px 10px #07100d}
+.still *,.still *::before,.still *::after{animation:none!important}.still #cine{display:none}.still #film video,.still #film canvas{visibility:hidden}
+@media (max-width:359px){.rl{font-size:13px;gap:6px}.rl::before,.rl::after{width:12px}.bio{font-size:15px}}
+@media (min-width:861px){main{max-width:500px}.ring{width:176px;height:176px}.nm{font-size:54px}}
+@media (prefers-reduced-motion:reduce){#cine{display:none}}
 </style>
 </head>
 <body>
-<div class="bg"></div><div class="glow"></div><div class="grain"></div>
+<div id="film" aria-hidden="true"><div class="sea"></div><div class="dawn"></div><div class="scrim"></div></div>
+<div id="cine" aria-hidden="true"><i></i><i></i><b></b></div>
 
 <main>
   <div class="ring"><img src="assets/lin.jpg" alt="לין אגמון"></div>
@@ -144,14 +162,12 @@ footer span{color:var(--g3)}
       <span class="tx"><b>טיפול פרטני איתי</b><small>בזום או בקליניקה · להשארת פרטים</small></span>
       <span class="ar"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
     </a>
-    <div class="soon" aria-disabled="true">
-      <span class="tag"><i></i>השקה בשבת 12/12</span>
-      <div class="soon-top">
-        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <span class="tx"><b>קורס "שליטה ברגשות"</b><small>נפתח בשבת 12/12 ב־17:30</small></span>
-      </div>
-      <div class="cd" id="cd"><span><b data-u="d">0</b>ימים</span><span><b data-u="h">00</b>שעות</span><span><b data-u="m">00</b>דקות</span><span><b data-u="s">00</b>שניות</span></div>
-    </div>
+    <a class="hot" href="https://tipul.linagmontherapy.com/reg?src=bio" target="_blank" rel="noopener">
+      <span class="sh"></span>
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span>
+      <span class="tx"><b>קורס "שליטה ברגשות"</b><small>ההרשמה פתוחה · לפרטים ולהרשמה</small></span>
+      <span class="ar"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+    </a>
     <a href="https://www.instagram.com/lin.agmon" target="_blank" rel="noopener">
       <span class="ic b-ig"><svg class="f" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 13.4 2.1 15c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2 9.8a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.7 3.6c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></span>
       <span class="tx"><b>אינסטגרם</b><small>@lin.agmon</small></span>
@@ -174,9 +190,10 @@ footer span{color:var(--g3)}
     </a>
   </div>
 
+  <button id="calm" type="button" aria-pressed="false">עצירת התנועה</button>
   <footer>© <span>לין אגמון</span> · טיפול רגשי</footer>
 </main>
 
-<script src="app.js?v=20261211c" defer></script>
+<script src="app.js?v=20261219" defer></script>
 </body>
 </html>
