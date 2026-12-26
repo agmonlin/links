@@ -13,12 +13,13 @@ const set=()=>{R.classList.toggle('still',calm);B.setAttribute('aria-pressed',ca
 B.addEventListener('click',()=>{calm=!calm;set()});addEventListener('scroll',roll,{passive:true});addEventListener('resize',roll);set();setTimeout(()=>{run=1;next()},2900);
 requestAnimationFrame(function f(w){requestAnimationFrame(f);const d=Math.min(.05,(w-last)/1000||.016);last=w;if(!calm&&(scrollY<420||t<2))ring(t+=d)});
 L.forEach(b=>b.addEventListener('pointerdown',e=>{const h=b.querySelector('.sh'),r=h.getBoundingClientRect(),z=Math.max(r.width,r.height)/2,c=document.createElement('span');c.className='rp';c.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;h.appendChild(c);setTimeout(()=>c.remove(),650)}))})();
-// ספירת כניסות ולחיצות (נשמר בגיליון גוגל של לין; בלי עוגיות ובלי פרטים אישיים)
+// ספירת כניסות ולחיצות (נשמר בלין מסר ובגיליון גוגל של לין; בלי עוגיות ובלי פרטים אישיים)
 (function(){const U='https://script.google.com/macros/s/AKfycbwvi76e7CJkHfmz652sUwxn2j7gpYCuQFskcqs0bddZMwJHLZ8ELQjGUy5cboDdNVcdYA/exec';if(U.indexOf('https://')!==0||!navigator.sendBeacon)return;
 const ua=navigator.userAgent,q=new URLSearchParams(location.search).get('s'),r=document.referrer;
 const S=['ig','fb','tt','wa','google'].indexOf(q)>-1?q:/Instagram/i.test(ua)?'ig':/FBAN|FBAV|FB_IAB/.test(ua)?'fb':/musical_ly|Bytedance|TikTok/i.test(ua)?'tt':/instagram\./.test(r)?'ig':/facebook\./.test(r)?'fb':/tiktok\./.test(r)?'tt':/whatsapp\./.test(r)?'wa':/google\./.test(r)?'google':r?'other':'direct';
 const D=/Mobi|Android|iPhone|iPad/i.test(ua)?'m':'d';
-const send=o=>{try{o.s=S;o.d=D;navigator.sendBeacon(U,JSON.stringify(o))}catch(e){}};
+const V='https://lin-site-h6s.pages.dev/m/hit';
+const send=o=>{try{o.s=S;o.d=D;const j=JSON.stringify(o);navigator.sendBeacon(V,j);navigator.sendBeacon(U,j)}catch(e){}};
 try{if(!sessionStorage.getItem('lv')){sessionStorage.setItem('lv','1');send({t:'v'})}}catch(e){send({t:'v'})}
 const K=h=>/\/reg\b/.test(h)?'reg':/\/tipul|www\.linagmontherapy/.test(h)?'tipul':/wa\.me/.test(h)?'wa':/instagram/.test(h)?'ig':/tiktok/.test(h)?'tt':/facebook/.test(h)?'fb':/^mailto:/.test(h)?'mail':'';
 document.querySelectorAll('a[href]').forEach(a=>{const k=K(a.getAttribute('href'));if(k)a.addEventListener('click',()=>send({t:'c',b:k}))});
